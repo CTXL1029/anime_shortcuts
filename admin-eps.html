@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý tập - Anime Shortcuts</title>
+    <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #0284c7;
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-color: #1e293b;
+        --border-color: #e2e8f0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Mulish, sans-serif;
+      }
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        padding: 20px 12px 50px;
+      }
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .top-links {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+      .top-links a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-color);
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin-bottom: 14px;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: 800;
+        color: var(--primary-color);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary {
+        margin-bottom: 14px;
+      }
+      .form-group {
+        margin-bottom: 14px;
+      }
+      .form-row {
+        display: flex;
+        gap: 12px;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        outline: none;
+      }
+      input:focus {
+        border-color: var(--primary-color);
+      }
+      .hint {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.8rem;
+        color: #64748b;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          opacity 0.2s,
+          background-color 0.2s;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: var(--primary-color);
+        color: #ffffff;
+      }
+      .btn-secondary {
+        background: #475569;
+        color: #ffffff;
+      }
+      .btn-light {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .btn-success {
+        background: #16a34a;
+        color: #ffffff;
+      }
+      .btn-danger {
+        background: #dc2626;
+        color: #ffffff;
+      }
+      .btn-sm {
+        padding: 7px 10px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+      }
+      .btn-full {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+      }
+      #statusBox {
+        display: none;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+      #statusBox.info {
+        background: #e0f2fe;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+      }
+      #statusBox.success {
+        background: #dcfce7;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+      }
+      #statusBox.error {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+      }
+      #statusBox.warning {
+        background: #fef9c3;
+        color: #854d0e;
+        border: 1px solid #fde047;
+      }
+      .anime-header-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .anime-header-poster {
+        width: 72px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        display: block;
+      }
+      .anime-header-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .anime-header-info h1 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+        line-height: 1.3;
+      }
+      .slug-pill {
+        display: inline-block;
+        background: #e0f2fe;
+        color: #0369a1;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        word-break: break-all;
+      }
+      .selector-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+        text-decoration: none;
+        color: inherit;
+        transition: background-color 0.15s;
+      }
+      .selector-item:last-child {
+        border-bottom: none;
+      }
+      .selector-item:hover {
+        background: #f1f5f9;
+      }
+      .selector-thumb {
+        width: 48px;
+        height: 68px;
+        object-fit: cover;
+        border-radius: 6px;
+        flex-shrink: 0;
+      }
+      .selector-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .selector-title {
+        font-weight: 800;
+        font-size: 0.98rem;
+        margin-bottom: 2px;
+      }
+      .selector-sub {
+        font-size: 0.8rem;
+        color: #64748b;
+        word-break: break-all;
+      }
+      .count-badge {
+        background: #e2e8f0;
+        color: #334155;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .ep-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .unsaved-badge {
+        display: none;
+        background: #fef3c7;
+        color: #b45309;
+        border: 1px solid #fcd34d;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+      .unsaved-badge.show {
+        display: inline-block;
+      }
+      .ep-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .ep-row:last-child {
+        border-bottom: none;
+      }
+      .ep-row-info {
+        min-width: 0;
+        flex: 1;
+      }
+      .ep-row-title {
+        font-weight: 800;
+        font-size: 0.96rem;
+        margin-bottom: 3px;
+        overflow-wrap: anywhere;
+      }
+      .ep-row-id {
+        font-size: 0.8rem;
+        color: #64748b;
+        word-break: break-all;
+      }
+      .ep-row-actions {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .empty-msg {
+        text-align: center;
+        color: #64748b;
+        padding: 20px;
+        font-size: 0.92rem;
+      }
+      .form-actions {
+        display: flex;
+        gap: 10px;
+      }
+      @media (max-width: 560px) {
+        .form-row {
+          flex-direction: column;
+          gap: 0;
+        }
+        .ep-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .ep-row-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+      }
+    </style>
+    <script src="utils.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-links">
+        <a href="admin.html"
+          ><i class="fa-solid fa-arrow-left"></i> Quay lại Admin</a
+        >
+        <a href="index.html"
+          ><i class="fa-solid fa-house"></i> Trang chủ</a
+        >
+      </div>
+
+      <!-- Cấu hình GitHub API (tự dùng lại cấu hình của admin.html) -->
+      <div class="card">
+        <details id="configDetails">
+          <summary>
+            <i class="fa-solid fa-gear"></i>
+            <span>Cấu hình GitHub (dùng chung với Admin)</span>
+          </summary>
+          <div class="form-group">
+            <input
+              type="text"
+              id="ghRepo"
+              placeholder="Tên Repo (Ví dụ: anime_shortcuts)"
+              style="margin-bottom: 8px"
+            />
+            <input
+              type="password"
+              id="ghToken"
+              placeholder="Mã Personal Access Token (PAT)"
+            />
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            onclick="saveConfig()"
+          >
+            Lưu cấu hình
+          </button>
+        </details>
+      </div>
+
+      <div id="statusBox"></div>
+
+      <!-- Chế độ chọn anime khi không truyền ?id= -->
+      <div id="selectorView" class="card" style="display: none">
+        <h2><i class="fa-solid fa-film"></i> Chọn anime để quản lý tập</h2>
+        <div id="selectorList"></div>
+      </div>
+
+      <!-- Chế độ quản lý tập cho 1 anime -->
+      <div id="managerView" style="display: none">
+        <div class="card">
+          <div id="animeHeader"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="formHeading">
+            <i class="fa-solid fa-plus-circle"></i> Thêm tập mới
+          </h2>
+          <form id="epForm">
+            <input type="hidden" id="editingIndex" value="-1" />
+            <div class="form-row">
+              <div class="form-group" style="flex: 0 0 130px">
+                <label for="epNumber">Số tập:</label>
+                <input
+                  type="text"
+                  id="epNumber"
+                  required
+                  placeholder="Ví dụ: 1"
+                />
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label for="epTitle">Tên tập (không bắt buộc):</label>
+                <input
+                  type="text"
+                  id="epTitle"
+                  placeholder="Để trống nếu bộ này không có tên tập"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="epVideoId">Video ID (hoặc dán link có ?v=ID):</label>
+              <input
+                type="text"
+                id="epVideoId"
+                required
+                placeholder="Ví dụ: AbC123xYz hoặc https://.../player.html?v=AbC123xYz"
+              />
+              <span class="hint"
+                >Nếu dán cả đường dẫn, hệ thống sẽ tự tách lấy phần
+                <code>ID</code> sau <code>?v=</code>.</span
+              >
+            </div>
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="epFormSubmitBtn"
+                style="flex: 1"
+              >
+                <i class="fa-solid fa-plus"></i> Thêm vào danh sách
+              </button>
+              <button
+                type="button"
+                class="btn btn-light"
+                id="epCancelEditBtn"
+                onclick="resetEpForm()"
+                style="display: none"
+              >
+                Hủy sửa
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="ep-list-header">
+            <h2 style="margin-bottom: 0">
+              <i class="fa-solid fa-list-ul"></i> Danh sách tập
+              <span id="epCountText" style="color: #64748b; font-size: 0.95rem"
+                >(0)</span
+              >
+            </h2>
+            <span id="unsavedBadge" class="unsaved-badge"
+              >Chưa lưu lên GitHub</span
+            >
+          </div>
+          <div id="epListContainer"></div>
+          <button
+            type="button"
+            class="btn btn-success btn-full"
+            id="saveGithubBtn"
+            onclick="commitEpisodes()"
+            style="margin-top: 16px"
+          >
+            <i class="fa-solid fa-cloud-arrow-up"></i> Lưu thay đổi lên GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let allAnimes = [];
+      let allEpisodesData = {};
+      let currentAnime = null;
+      let currentSlug = "";
+      let currentLegacyKey = "";
+      let currentEpisodes = [];
+      let hasUnsavedChanges = false;
+
+      window.addEventListener("beforeunload", (e) => {
+        if (hasUnsavedChanges) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        const repo = localStorage.getItem("anime_gh_repo") || "";
+        const token = localStorage.getItem("anime_gh_token") || "";
+        document.getElementById("ghRepo").value = repo;
+        document.getElementById("ghToken").value = token;
+
+        if (!repo || !token) {
+          document.getElementById("configDetails").open = true;
+        }
+
+        await initPage();
+      });
+
+      function saveConfig() {
+        localStorage.setItem(
+          "anime_gh_repo",
+          document.getElementById("ghRepo").value.trim(),
+        );
+        localStorage.setItem(
+          "anime_gh_token",
+          document.getElementById("ghToken").value.trim(),
+        );
+        showStatus("success", "Đã lưu cấu hình GitHub!");
+        document.getElementById("configDetails").open = false;
+      }
+
+      function getConfig() {
+        const repo = document.getElementById("ghRepo").value.trim();
+        const token = document.getElementById("ghToken").value.trim();
+        if (!repo || !token) {
+          document.getElementById("configDetails").open = true;
+          throw new Error("Thiếu cấu hình Repo hoặc Token!");
+        }
+        return { repo, token };
+      }
+
+      function showStatus(type, message) {
+        const box = document.getElementById("statusBox");
+        if (!message) {
+          box.style.display = "none";
+          return;
+        }
+        box.className = type;
+        box.style.display = "block";
+        box.innerHTML = message;
+      }
+
+      function setUnsaved(flag) {
+        hasUnsavedChanges = flag;
+        document
+          .getElementById("unsavedBadge")
+          .classList.toggle("show", flag);
+      }
+
+      function encodeBase64UTF8(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      function decodeBase64UTF8(b64) {
+        return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
+      }
+
+      async function githubGetFile(repo, token, path) {
+        const url = `https://api.github.com/repos/CTXL1029/${repo}/contents/${path}`;
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("Lỗi tải file từ GitHub");
+        return await res.json();
+      }
+
+      async function githubPutFile(
+        repo,
+        token,
+        path,
+        base64Content,
+        message,
+        sha = null,
+      ) {
+        const url = `https://api.github.com/repos/CTXL1029/${repo}/contents/${path}`;
+        const body = { message, content: base64Content };
+        if (sha) body.sha = sha;
+
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error("Lỗi cập nhật file lên GitHub");
+        return await res.json();
+      }
+
+      async function loadDataSources() {
+        const repo = document.getElementById("ghRepo").value.trim();
+        const token = document.getElementById("ghToken").value.trim();
+
+        if (repo && token) {
+          try {
+            const [dataFile, epsFile] = await Promise.all([
+              githubGetFile(repo, token, "data.json"),
+              githubGetFile(repo, token, "episodes.json"),
+            ]);
+            allAnimes = dataFile
+              ? JSON.parse(decodeBase64UTF8(dataFile.content))
+              : [];
+            allEpisodesData = epsFile
+              ? JSON.parse(decodeBase64UTF8(epsFile.content))
+              : {};
+            return;
+          } catch (err) {
+            showStatus(
+              "warning",
+              "⚠️ Không kéo được dữ liệu mới nhất từ GitHub API, đang dùng bản trên web.",
+            );
+          }
+        }
+
+        const cacheBust = new Date().getTime();
+        const [dataRes, epsRes] = await Promise.all([
+          fetch("data.json?t=" + cacheBust),
+          fetch("episodes.json?t=" + cacheBust).catch(() => null),
+        ]);
+        if (!dataRes.ok) throw new Error("Không tải được data.json");
+        allAnimes = await dataRes.json();
+        allEpisodesData =
+          epsRes && epsRes.ok ? await epsRes.json().catch(() => ({})) : {};
+      }
+
+      async function initPage() {
+        try {
+          await loadDataSources();
+        } catch (err) {
+          showStatus("error", "❌ Lỗi tải dữ liệu: " + escapeHtml(err.message));
+          return;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const idParam = params.get("id");
+
+        if (!idParam) {
+          renderSelectorView();
+          return;
+        }
+
+        const anime = findAnimeByParam(allAnimes, idParam);
+        if (!anime) {
+          showStatus(
+            "error",
+            `❌ Không tìm thấy anime với ID <code>${escapeHtml(idParam)}</code>. Hãy chọn từ danh sách bên dưới:`,
+          );
+          renderSelectorView();
+          return;
+        }
+
+        currentAnime = anime;
+        currentSlug = getAnimeSlug(anime);
+        const { key, episodes } = getEpisodesEntryForAnime(
+          allEpisodesData,
+          anime,
+        );
+        currentLegacyKey = key !== currentSlug ? key : "";
+        currentEpisodes = [...episodes].sort(compareEpisodes);
+
+        renderManagerView();
+      }
+
+      function renderSelectorView() {
+        document.getElementById("selectorView").style.display = "block";
+        document.getElementById("managerView").style.display = "none";
+        const list = document.getElementById("selectorList");
+
+        if (allAnimes.length === 0) {
+          list.innerHTML =
+            '<div class="empty-msg">Chưa có anime nào trong hệ thống.</div>';
+          return;
+        }
+
+        list.innerHTML = allAnimes
+          .map((anime) => {
+            const slug = getAnimeSlug(anime);
+            const cleanTitle = stripHtml(anime.title);
+            const { episodes } = getEpisodesEntryForAnime(
+              allEpisodesData,
+              anime,
+            );
+            return `
+              <a class="selector-item" href="admin-eps.html?id=${encodeURIComponent(slug)}">
+                <img src="${escapeHtml(anime.poster)}" alt="${escapeHtml(cleanTitle)}" class="selector-thumb" />
+                <div class="selector-meta">
+                  <div class="selector-title">${escapeHtml(cleanTitle)}</div>
+                  <div class="selector-sub">?id=${escapeHtml(slug)}</div>
+                </div>
+                <span class="count-badge">${episodes.length} tập</span>
+              </a>
+            `;
+          })
+          .join("");
+      }
+
+      function renderManagerView() {
+        document.getElementById("selectorView").style.display = "none";
+        document.getElementById("managerView").style.display = "block";
+
+        const cleanTitle = stripHtml(currentAnime.title);
+        document.title = `Quản lý tập - ${cleanTitle}`;
+
+        document.getElementById("animeHeader").innerHTML = `
+          <div class="anime-header-card">
+            <img src="${escapeHtml(currentAnime.poster)}" alt="${escapeHtml(cleanTitle)}" class="anime-header-poster" />
+            <div class="anime-header-info">
+              <h1>${escapeHtml(cleanTitle)}</h1>
+              <div class="slug-pill">?id=${escapeHtml(currentSlug)}</div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a class="btn btn-light btn-sm" href="episodes.html?id=${encodeURIComponent(currentSlug)}" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-up-right-from-square"></i> Mở trang danh sách tập
+                </a>
+                <a class="btn btn-light btn-sm" href="admin-eps.html">
+                  <i class="fa-solid fa-repeat"></i> Đổi anime khác
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        suggestNextEpisodeNumber();
+        renderEpisodesList();
+      }
+
+      function suggestNextEpisodeNumber() {
+        if (document.getElementById("editingIndex").value !== "-1") return;
+        let maxNum = 0;
+        currentEpisodes.forEach((ep) => {
+          const val = String(ep.ep || "").trim();
+          if (/^\d+$/.test(val)) {
+            const n = parseInt(val, 10);
+            if (n > maxNum) maxNum = n;
+          }
+        });
+        document.getElementById("epNumber").value = String(maxNum + 1);
+      }
+
+      function renderEpisodesList() {
+        currentEpisodes.sort(compareEpisodes);
+        document.getElementById("epCountText").textContent =
+          `(${currentEpisodes.length})`;
+        const container = document.getElementById("epListContainer");
+
+        if (currentEpisodes.length === 0) {
+          container.innerHTML =
+            '<div class="empty-msg">Chưa có tập nào. Hãy thêm tập ở form phía trên!</div>';
+          return;
+        }
+
+        container.innerHTML = currentEpisodes
+          .map((ep, idx) => {
+            const label = formatEpisodeLabel(ep);
+            const playerHref = `player.html?v=${encodeURIComponent(ep.videoId)}`;
+            return `
+              <div class="ep-row">
+                <div class="ep-row-info">
+                  <div class="ep-row-title">${escapeHtml(label)}</div>
+                  <div class="ep-row-id">ID: <code>${escapeHtml(ep.videoId)}</code></div>
+                </div>
+                <div class="ep-row-actions">
+                  <a class="btn btn-light btn-sm" href="${playerHref}" target="_blank" rel="noopener noreferrer" title="Xem thử">
+                    <i class="fa-solid fa-play"></i>
+                  </a>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="startEditEpisode(${idx})" title="Sửa">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteEpisode(${idx})" title="Xóa">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function startEditEpisode(index) {
+        const ep = currentEpisodes[index];
+        if (!ep) return;
+        document.getElementById("editingIndex").value = String(index);
+        document.getElementById("epNumber").value = ep.ep || "";
+        document.getElementById("epTitle").value = ep.title || "";
+        document.getElementById("epVideoId").value = ep.videoId || "";
+        document.getElementById("formHeading").innerHTML =
+          `<i class="fa-solid fa-pen"></i> Sửa ${escapeHtml(formatEpisodeNumber(ep.ep))}`;
+        document.getElementById("epFormSubmitBtn").innerHTML =
+          '<i class="fa-solid fa-check"></i> Cập nhật tập';
+        document.getElementById("epCancelEditBtn").style.display =
+          "inline-flex";
+        document
+          .getElementById("epForm")
+          .scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function resetEpForm() {
+        document.getElementById("editingIndex").value = "-1";
+        document.getElementById("epTitle").value = "";
+        document.getElementById("epVideoId").value = "";
+        document.getElementById("formHeading").innerHTML =
+          '<i class="fa-solid fa-plus-circle"></i> Thêm tập mới';
+        document.getElementById("epFormSubmitBtn").innerHTML =
+          '<i class="fa-solid fa-plus"></i> Thêm vào danh sách';
+        document.getElementById("epCancelEditBtn").style.display = "none";
+        suggestNextEpisodeNumber();
+      }
+
+      function deleteEpisode(index) {
+        const ep = currentEpisodes[index];
+        if (!ep) return;
+        if (!confirm(`Xóa "${formatEpisodeLabel(ep)}" khỏi danh sách?`)) return;
+        currentEpisodes.splice(index, 1);
+        if (document.getElementById("editingIndex").value === String(index)) {
+          resetEpForm();
+        }
+        setUnsaved(true);
+        renderEpisodesList();
+        suggestNextEpisodeNumber();
+        showStatus(
+          "info",
+          'ℹ️ Đã xóa khỏi danh sách tạm. Nhấn <strong>"Lưu thay đổi lên GitHub"</strong> để cập nhật lên web.',
+        );
+      }
+
+      function findDuplicateVideoOwner(videoId, ignoreIndex) {
+        const target = String(videoId).trim();
+        for (let i = 0; i < currentEpisodes.length; i++) {
+          if (i === ignoreIndex) continue;
+          if (String(currentEpisodes[i].videoId).trim() === target) {
+            return `${formatEpisodeLabel(currentEpisodes[i])} (trong bộ này)`;
+          }
+        }
+        for (const [slug, entry] of Object.entries(allEpisodesData)) {
+          if (slug === currentSlug || slug === currentLegacyKey) continue;
+          const list = Array.isArray(entry)
+            ? entry
+            : Array.isArray(entry?.episodes)
+              ? entry.episodes
+              : [];
+          const hit = list.find(
+            (item) => String(item?.videoId || "").trim() === target,
+          );
+          if (hit) {
+            return `${formatEpisodeLabel(hit)} (${entry?.title || slug})`;
+          }
+        }
+        return null;
+      }
+
+      document.getElementById("epForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editingIndex = parseInt(
+          document.getElementById("editingIndex").value,
+          10,
+        );
+        const epNum = document.getElementById("epNumber").value.trim();
+        const epTitle = document.getElementById("epTitle").value.trim();
+        const rawVideoInput = document.getElementById("epVideoId").value.trim();
+        const videoId = extractVideoId(rawVideoInput);
+
+        if (!epNum || !videoId) {
+          showStatus("error", "❌ Vui lòng nhập đầy đủ Số tập và Video ID!");
+          return;
+        }
+
+        const dupOwner = findDuplicateVideoOwner(videoId, editingIndex);
+        if (dupOwner) {
+          const ok = confirm(
+            `Video ID "${videoId}" đã được dùng ở: ${dupOwner}.\nTrùng ID có thể khiến player.html hiện sai tên tập. Bạn vẫn muốn tiếp tục?`,
+          );
+          if (!ok) return;
+        }
+
+        const epObj = { ep: epNum, title: epTitle, videoId };
+        if (editingIndex >= 0 && editingIndex < currentEpisodes.length) {
+          currentEpisodes[editingIndex] = epObj;
+          showStatus(
+            "info",
+            `ℹ️ Đã sửa ${escapeHtml(formatEpisodeLabel(epObj))}. Nhớ nhấn <strong>"Lưu thay đổi lên GitHub"</strong> để cập nhật lên web.`,
+          );
+        } else {
+          currentEpisodes.push(epObj);
+          showStatus(
+            "info",
+            `ℹ️ Đã thêm ${escapeHtml(formatEpisodeLabel(epObj))}. Nhớ nhấn <strong>"Lưu thay đổi lên GitHub"</strong> để cập nhật lên web.`,
+          );
+        }
+
+        setUnsaved(true);
+        resetEpForm();
+        renderEpisodesList();
+        suggestNextEpisodeNumber();
+      });
+
+      async function commitEpisodes() {
+        const btn = document.getElementById("saveGithubBtn");
+        try {
+          const conf = getConfig();
+          btn.disabled = true;
+          showStatus("info", "⏳ Đang đồng bộ episodes.json lên GitHub...");
+
+          const epsFile = await githubGetFile(
+            conf.repo,
+            conf.token,
+            "episodes.json",
+          );
+          let latestData = {};
+          let sha = null;
+          if (epsFile) {
+            latestData = JSON.parse(decodeBase64UTF8(epsFile.content));
+            sha = epsFile.sha;
+          }
+
+          if (currentLegacyKey && currentLegacyKey !== currentSlug) {
+            delete latestData[currentLegacyKey];
+            currentLegacyKey = "";
+          }
+
+          currentEpisodes.sort(compareEpisodes);
+          latestData[currentSlug] = {
+            animeId: currentAnime.id,
+            title: stripHtml(currentAnime.title),
+            episodes: currentEpisodes,
+          };
+
+          const jsonStr = JSON.stringify(latestData, null, 2);
+          const base64Json = encodeBase64UTF8(jsonStr);
+          await githubPutFile(
+            conf.repo,
+            conf.token,
+            "episodes.json",
+            base64Json,
+            `Cập nhật tập: ${currentAnime.copyText || stripHtml(currentAnime.title)}`,
+            sha,
+          );
+
+          allEpisodesData = latestData;
+          setUnsaved(false);
+          showStatus(
+            "success",
+            "🎉 Đã lưu lên GitHub thành công! Vui lòng chờ 30s - 1 phút để web cập nhật.",
+          );
+        } catch (err) {
+          showStatus("error", "❌ Lỗi: " + escapeHtml(err.message));
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>

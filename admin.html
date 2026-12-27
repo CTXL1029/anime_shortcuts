@@ -169,11 +169,47 @@
         border-bottom: none;
       }
       .edit-title {
+        flex: 1;
+        min-width: 0;
+        margin-right: 10px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 80%;
         font-weight: bold;
+      }
+      .edit-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .btn-eps {
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 700;
+        transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .btn-eps:hover {
+        background: #0369a1;
+      }
+      .edit-form-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
       }
       .btn-trash {
         background: #dc2626;
@@ -188,6 +224,7 @@
         background: #b91c1c;
       }
     </style>
+    <script src="utils.js"></script>
   </head>
   <body>
     <div class="container">
@@ -371,23 +408,34 @@
         </div>
 
         <div id="editFormView" style="display: none">
-          <button
-            type="button"
-            onclick="closeEditForm()"
-            style="
-              margin-bottom: 15px;
-              color: var(--primary-color);
-              background: none;
-              border: none;
-              font-weight: bold;
-              cursor: pointer;
-              display: flex;
-              align-items: center;
-              gap: 8px;
-            "
-          >
-            <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
-          </button>
+          <div class="edit-form-topbar">
+            <button
+              type="button"
+              onclick="closeEditForm()"
+              style="
+                color: var(--primary-color);
+                background: none;
+                border: none;
+                font-weight: bold;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+              "
+            >
+              <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
+            </button>
+            <a
+              id="editManageEpsLink"
+              href="admin-eps.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-eps"
+              title="Mở trang quản lý tập phim"
+            >
+              <i class="fa-solid fa-film"></i> Sửa danh sách tập
+            </a>
+          </div>
           <form id="editAnimeForm">
             <input type="hidden" id="editId" />
             <div class="form-group">
@@ -783,11 +831,17 @@
             .replace(/\^\^|##|\^|#/g, " ");
           const timeDisplay = anime.rawTime ? ` - ${anime.rawTime}` : "";
 
+          const slug = getAnimeSlug(anime);
           item.innerHTML = `
           <div class="edit-title" title="${cleanTitle}">${cleanTitle} <br/><span style="font-size:0.8rem; color:#64748b;">(Lịch: ${anime.rawDay}${timeDisplay})</span></div>
-          <button class="btn-trash" onclick="event.stopPropagation(); removeAnimeFromList(${anime.id})" title="Xóa">
-            <i class="fa-solid fa-trash"></i>
-          </button>
+          <div class="edit-actions">
+            <a class="btn-eps" href="admin-eps.html?id=${encodeURIComponent(slug)}" onclick="event.stopPropagation();" title="Quản lý tập phim">
+              <i class="fa-solid fa-film"></i> Tập
+            </a>
+            <button class="btn-trash" onclick="event.stopPropagation(); removeAnimeFromList(${anime.id})" title="Xóa">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
         `;
           container.appendChild(item);
         });
@@ -900,6 +954,8 @@
         rawTitle = rawTitle.replace(/<br\s+class="br-desktop"\s*\/?>/g, "#");
 
         document.getElementById("editId").value = anime.id;
+        document.getElementById("editManageEpsLink").href =
+          `admin-eps.html?id=${encodeURIComponent(getAnimeSlug(anime))}`;
         document.getElementById("editTitle").value = rawTitle;
         document.getElementById("editCopyText").value = anime.copyText;
         document.getElementById("editCurrentPoster").innerText =

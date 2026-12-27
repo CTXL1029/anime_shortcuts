@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh sách tập - Anime Shortcuts</title>
+    <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Mulish", sans-serif;
+        background-color: #1a1a1a;
+        color: #ffffff;
+        line-height: 1.5;
+        min-height: 100vh;
+        padding: 30px 16px 60px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #cbd5e1;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+        transition: color 0.2s;
+      }
+
+      .back-link:hover {
+        color: #4da6ff;
+      }
+
+      .anime-hero {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        background: #242424;
+        border: 1px solid #333;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 28px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      }
+
+      .anime-poster {
+        width: 180px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+        display: block;
+      }
+
+      .anime-meta {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .anime-meta h1 {
+        font-size: 28px;
+        font-weight: 900;
+        margin-bottom: 8px;
+        line-height: 1.25;
+      }
+
+      .anime-sub {
+        color: #94a3b8;
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+
+      .ep-count-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(2, 132, 199, 0.2);
+        color: #38bdf8;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .episodes-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ep-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: #242424;
+        border: 1px solid #333;
+        border-radius: 12px;
+        padding: 16px 20px;
+        color: #ffffff;
+        text-decoration: none;
+        transition:
+          transform 0.15s,
+          border-color 0.2s,
+          background-color 0.2s;
+      }
+
+      .ep-btn:hover {
+        background: #2d2d2d;
+        border-color: #38bdf8;
+        transform: translateX(4px);
+      }
+
+      .ep-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .ep-num {
+        background: linear-gradient(135deg, #2563eb, #0284c7);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 15px;
+        padding: 6px 14px;
+        border-radius: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ep-sep {
+        color: #64748b;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .ep-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #f1f5f9;
+        overflow-wrap: anywhere;
+      }
+
+      .ep-play-icon {
+        color: #38bdf8;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .state-box {
+        text-align: center;
+        background: #242424;
+        border: 1px dashed #444;
+        border-radius: 14px;
+        padding: 40px 20px;
+        color: #94a3b8;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .admin-float-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 55px;
+        height: 55px;
+        background: #0284c7;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        cursor: pointer;
+        z-index: 1000;
+        text-decoration: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        transition:
+          transform 0.2s,
+          background-color 0.2s,
+          color 0.2s;
+      }
+
+      .admin-float-btn:hover {
+        transform: scale(1.1);
+        background-color: #ffffff;
+        color: #000000;
+      }
+
+      @media (max-width: 640px) {
+        .anime-hero {
+          flex-direction: column;
+          text-align: center;
+          padding: 20px;
+        }
+
+        .anime-poster {
+          width: 150px;
+        }
+
+        .anime-meta h1 {
+          font-size: 22px;
+        }
+
+        .ep-btn {
+          padding: 14px 16px;
+        }
+
+        .ep-info {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .ep-name {
+          font-size: 15px;
+        }
+      }
+    </style>
+    <script src="utils.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="top-nav">
+        <a href="index.html" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ
+        </a>
+      </nav>
+
+      <main id="content">
+        <div class="state-box">⏳ Đang tải danh sách tập...</div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const content = document.getElementById("content");
+        const params = new URLSearchParams(window.location.search);
+        const idParam = params.get("id");
+
+        if (!idParam) {
+          content.innerHTML =
+            '<div class="state-box">❌ Thiếu mã anime trên đường dẫn (<code>?id=...</code>).</div>';
+          return;
+        }
+
+        try {
+          const cacheBust = new Date().getTime();
+          const [animeRes, epsRes] = await Promise.all([
+            fetch("data.json?t=" + cacheBust),
+            fetch("episodes.json?t=" + cacheBust).catch(() => null),
+          ]);
+
+          if (!animeRes.ok) throw new Error("Không tải được data.json");
+          const animes = await animeRes.json();
+
+          let episodesData = {};
+          if (epsRes && epsRes.ok) {
+            try {
+              episodesData = await epsRes.json();
+            } catch (e) {
+              episodesData = {};
+            }
+          }
+
+          const anime = findAnimeByParam(animes, idParam);
+          if (!anime) {
+            content.innerHTML =
+              '<div class="state-box">❌ Không tìm thấy anime tương ứng.</div>';
+            return;
+          }
+
+          const slug = getAnimeSlug(anime);
+          const cleanTitle = stripHtml(anime.title);
+          const altName = getCopyNameAfterPipe(anime.copyText, "");
+          const { episodes } = getEpisodesEntryForAnime(episodesData, anime);
+          const sortedEps = [...episodes].sort(compareEpisodes);
+
+          document.title = `${cleanTitle} - Danh sách tập`;
+
+          if (localStorage.getItem("anime_gh_token")) {
+            const adminBtn = document.createElement("a");
+            adminBtn.href = `admin-eps.html?id=${encodeURIComponent(slug)}`;
+            adminBtn.className = "admin-float-btn";
+            adminBtn.title = "Quản lý tập phim";
+            adminBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+            document.body.appendChild(adminBtn);
+          }
+
+          let episodesHtml = "";
+          if (sortedEps.length === 0) {
+            episodesHtml =
+              '<div class="state-box">Chưa có tập nào được thêm cho bộ anime này.</div>';
+          } else {
+            episodesHtml =
+              '<div class="episodes-list">' +
+              sortedEps
+                .map((ep) => {
+                  const numText = formatEpisodeNumber(ep.ep) || "Tập";
+                  const epTitle = String(ep.title || "").trim();
+                  const videoId = String(ep.videoId || "").trim();
+                  const href = `player.html?v=${encodeURIComponent(videoId)}`;
+
+                  return `
+                    <a class="ep-btn" href="${href}" target="_blank" rel="noopener noreferrer">
+                      <div class="ep-info">
+                        <span class="ep-num">${escapeHtml(numText)}</span>
+                        ${
+                          epTitle
+                            ? `<span class="ep-sep">-</span><span class="ep-name">${escapeHtml(epTitle)}</span>`
+                            : ""
+                        }
+                      </div>
+                      <i class="fa-solid fa-circle-play ep-play-icon"></i>
+                    </a>
+                  `;
+                })
+                .join("") +
+              "</div>";
+          }
+
+          content.innerHTML = `
+            <section class="anime-hero">
+              <img src="${escapeHtml(anime.poster)}" alt="${escapeHtml(cleanTitle)}" class="anime-poster" />
+              <div class="anime-meta">
+                <h1>${escapeHtml(cleanTitle)}</h1>
+                ${
+                  altName && altName !== cleanTitle
+                    ? `<p class="anime-sub">${escapeHtml(altName)}</p>`
+                    : ""
+                }
+                <span class="ep-count-badge">
+                  <i class="fa-solid fa-film"></i> ${sortedEps.length} tập
+                </span>
+              </div>
+            </section>
+            <h2 class="section-title">
+              <i class="fa-solid fa-list-ul"></i> Danh sách tập
+            </h2>
+            ${episodesHtml}
+          `;
+        } catch (err) {
+          content.innerHTML = `<div class="state-box">❌ Lỗi tải dữ liệu: ${escapeHtml(err.message)}</div>`;
+        }
+      });
+    </script>
+  </body>
+</html>

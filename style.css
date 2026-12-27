@@ -137,6 +137,31 @@ body {
   display: block;
 }
 
+.button-group a.btn-episodes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 28px;
+  font-weight: 800;
+  padding: 20px 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35);
+  transition:
+    transform 0.2s,
+    opacity 0.2s,
+    box-shadow 0.2s;
+}
+
+.button-group a.btn-episodes:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(2, 132, 199, 0.45);
+}
+
 #toast {
   visibility: hidden;
   min-width: 300px;
@@ -238,6 +263,11 @@ body {
     max-width: 100%;
     margin: 0 auto;
     gap: 30px;
+  }
+
+  .button-group a.btn-episodes {
+    font-size: 22px;
+    padding: 18px 20px;
   }
 }
 

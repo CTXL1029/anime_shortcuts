@@ -46,9 +46,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   try {
-    const res = await fetch("data.json?t=" + new Date().getTime());
+    const cacheBust = new Date().getTime();
+    const [res, epsRes] = await Promise.all([
+      fetch("data.json?t=" + cacheBust),
+      fetch("episodes.json?t=" + cacheBust).catch(() => null),
+    ]);
     if (!res.ok) throw new Error("Network response was not ok");
     const animes = await res.json();
+    let episodesData = {};
+    if (epsRes && epsRes.ok) {
+      try {
+        episodesData = await epsRes.json();
+      } catch (e) {
+        episodesData = {};
+      }
+    }
 
     // Thuật toán sắp xếp: Ngày trước -> Giờ sau
     animes.sort((a, b) => {
@@ -57,13 +69,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       return getTimeMinutes(a.rawTime) - getTimeMinutes(b.rawTime);
     });
 
-    renderAnimes(animes);
+    renderAnimes(animes, episodesData);
   } catch (error) {
     console.error("Lỗi tải danh sách anime:", error);
   }
 });
 
-function renderAnimes(animes) {
+function renderAnimes(animes, episodesData = {}) {
   const container = document.getElementById("animeListContainer");
   container.innerHTML = "";
 
@@ -113,6 +125,10 @@ function renderAnimes(animes) {
       }
     }
 
+    const slug = getAnimeSlug(anime);
+    const { episodes } = getEpisodesEntryForAnime(episodesData, anime);
+    const epCountText = episodes.length > 0 ? ` (${episodes.length})` : "";
+
     const info = document.createElement("div");
     info.className = "anime-info";
     info.innerHTML = `
@@ -123,6 +139,9 @@ function renderAnimes(animes) {
         </a>
         <a href="${anime.asLink}" target="_blank" rel="noopener noreferrer">
           <img src="assets/AS-Btn.webp" alt="AnimeSchedule" />
+        </a>
+        <a href="episodes.html?id=${encodeURIComponent(slug)}" target="_blank" rel="noopener noreferrer" class="btn-episodes">
+          <i class="fa-solid fa-play"></i> Danh sách tập${epCountText}
         </a>
       </div>
     `;
