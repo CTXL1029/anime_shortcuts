@@ -141,7 +141,7 @@ function renderAnimes(animes, episodesData = {}) {
           <img src="assets/AS-Btn.webp" alt="AnimeSchedule" />
         </a>
         <a href="episodes.html?id=${encodeURIComponent(slug)}" target="_blank" rel="noopener noreferrer" class="btn-episodes">
-          <i class="fa-solid fa-play"></i> Danh sách tập${epCountText}
+          <i class="fa-solid fa-play"></i> Xem online${epCountText}
         </a>
       </div>
     `;
